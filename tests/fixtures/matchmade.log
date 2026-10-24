@@ -1,0 +1,908 @@
+﻿Log file open, 10/19/26 00:20:19
+[2026.10.19-04.20.22:791][  0]LogSCGameFlow: Display: GameFlow : None, GameFlow.States.In Match Menu.Idle None
+[2026.10.19-04.20.22:868][  0]LogNet: Browse: /Game/Maps/InitialBlankMap
+[2026.10.19-04.20.23:252][  0]LogLoad: LoadMap: /Game/Maps/InitialBlankMap
+[2026.10.19-04.20.23:324][  0]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.20.23:326][  0]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.20.23:343][  0]LogSCGameFlow: Display: GameFlow : None, GameFlow.States.LaunchScreen.PressStart None
+[2026.10.19-04.20.42:173][809]LogSCGameFlow: Display: GameFlow : GameFlow.States.LaunchScreen.PressStart, GameFlow.States.LaunchScreen.Load Start
+[2026.10.19-04.20.42:178][810]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.20.42:178][810]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.20.42:178][810]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.20.42:478][810]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.20.42:483][810]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.20.42:586][810]LogSCGameFlow: Display: GameFlow : GameFlow.States.LaunchScreen.Load, GameFlow.States.LaunchScreen.Login Loaded
+[2026.10.19-04.20.49:013][266]LogSCGameFlow: Display: GameFlow : GameFlow.States.LaunchScreen.Login, GameFlow.States.MainTabNavigation LoggedIn
+[2026.10.19-04.20.49:052][267]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.21.05:806][224]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.GameMode.GoldenStriker GameModeGoldenStriker
+[2026.10.19-04.21.07:455][620]LogSCGameFlow: Display: GameFlow : GameFlow.States.GameMode.GoldenStriker, GameFlow.States.Menu Main Back
+[2026.10.19-04.21.07:604][656]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.21.07:611][656]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.21.13:563][ 80]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.21.14:276][252]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.21.14:288][252]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-04.21.14:300][252]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.21.17:102][921]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFLow.States.MenuParameter Parameter
+[2026.10.19-04.21.17:860][ 54]LogSCGameFlow: Display: GameFlow : GameFLow.States.MenuParameter, GameFlow.States.Menu Settings Options
+[2026.10.19-04.21.24:396][600]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Settings, GameFLow.States.MenuParameter Back
+[2026.10.19-04.21.24:572][643]LogSCGameFlow: Display: GameFlow : GameFLow.States.MenuParameter, GameFlow.States.Menu Main Back
+[2026.10.19-04.21.25:171][787]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.21.25:176][787]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.21.38:642][ 16]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.21.39:851][265]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.InGameSettings Options
+[2026.10.19-04.21.42:649][917]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.InGameSettings, GameFlow.States.In Match Menu Back
+[2026.10.19-04.21.42:795][952]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.21.53:547][528]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.21.54:422][697]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.InGameSettings Options
+[2026.10.19-04.21.58:599][673]LogSlcpSos: Display: Match found
+[2026.10.19-04.21.58:604][674]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.21.58:604][674]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.22.15:013][527]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Day_Main
+[2026.10.19-04.22.15:029][527]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.InGameSettings, GameFlow.States.In Match Menu.Idle WorldEndPlay
+[2026.10.19-04.22.15:396][527]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.22.15:672][539]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.22.15:672][539]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.22.16:248][574]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.22.21:319][734]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.22.21:498][766]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.22.24:546][447]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.InGameSettings Options
+[2026.10.19-04.22.25:057][545]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.22.25:065][545]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.22.25:170][567]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.22.25:174][567]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.22.26:255][826]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.22.29:206][534]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.22.29:929][707]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.InGameSettings, GameFlow.States.In Match Menu Back
+[2026.10.19-04.22.30:166][763]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.22.41:474][477]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.22.41:682][525]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.22.44:979][317]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.22.45:841][501]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.22.50:702][644]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.22.50:704][644]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.22.51:778][887]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.22.54:729][583]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.23.50:704][  5]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.23.50:911][ 53]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.23.51:183][113]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.23.52:827][458]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.InGameSettings Options
+[2026.10.19-04.23.54:213][727]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.23.55:165][926]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.23.59:931][ 53]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.23.59:937][ 53]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.24.00:976][303]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.InGameSettings, GameFlow.States.In Match Menu Back
+[2026.10.19-04.24.01:000][304]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.24.01:140][334]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.24.03:913][  1]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.24.08:921][203]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.24.09:125][251]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.24.11:901][913]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.24.12:427][ 40]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.24.13:309][243]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.24.14:056][378]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.InGameSettings Options
+[2026.10.19-04.24.15:758][770]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.InGameSettings, GameFlow.States.In Match Menu Back
+[2026.10.19-04.24.15:919][808]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.24.16:848][ 30]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.24.16:851][ 30]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.24.17:886][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.24.20:836][988]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.24.33:811][100]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.24.34:041][157]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.24.40:155][623]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.24.42:075][ 85]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.26.37:100][691]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.26.37:308][739]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.26.40:608][532]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.26.41:494][736]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.26.46:327][896]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.26.46:330][896]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.26.47:337][139]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.26.50:278][845]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.28.14:600][ 82]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.28.14:807][130]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.28.18:106][922]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.28.18:992][126]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.28.23:830][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.28.23:831][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.28.23:831][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-04.28.23:831][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-04.28.23:834][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-04.28.25:884][764]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-04.28.30:813][927]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-04.28.45:737][467]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-04.28.50:732][667]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-04.28.50:743][668]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.28.50:771][668]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.28.51:182][668]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.28.51:187][668]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.28.51:251][668]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-04.28.51:315][668]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-04.29.12:437][637]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-04.29.12:468][637]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.29.12:863][727]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.29.12:871][727]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.29.34:270][858]LogSlcpSos: Display: Match found
+[2026.10.19-04.29.34:275][859]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.29.34:275][859]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.29.47:162][899]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Day_Main
+[2026.10.19-04.29.47:498][899]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.29.47:633][902]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.29.47:633][902]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.29.48:556][ 32]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.29.53:628][221]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.29.57:362][116]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.29.57:367][116]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.29.57:553][163]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.29.57:555][163]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.29.58:623][418]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.29.59:193][553]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.30.00:086][769]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.30.01:594][131]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.30.23:500][387]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.30.23:707][435]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.30.27:005][227]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.30.27:877][432]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.30.31:859][378]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.30.31:860][378]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.30.32:841][614]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.30.35:842][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.31.19:345][674]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.31.19:552][722]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.31.22:852][514]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.31.23:740][714]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.31.23:823][728]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.31.26:150][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.31.28:574][867]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.31.28:578][867]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.31.29:534][ 98]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.31.31:150][484]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.31.32:047][701]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.31.32:526][816]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.31.57:442][796]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.31.57:650][844]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.32.00:951][635]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.32.01:842][829]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.32.07:070][ 84]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.32.07:072][ 84]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.32.08:121][336]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.32.11:123][ 57]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.32.44:590][ 89]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.32.44:792][137]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.NoFinisher SkipFinisher
+[2026.10.19-04.32.49:696][306]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.NoFinisher, GameFlow.States.Replay Next
+[2026.10.19-04.32.49:697][306]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.32.50:759][561]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.32.52:425][959]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.32.53:455][208]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.32.53:733][275]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.33.33:974][916]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.33.34:181][964]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.33.37:480][738]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.33.38:373][944]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.33.46:201][823]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.33.46:203][823]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.33.47:197][ 62]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.33.50:195][782]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.35.21:792][765]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-04.35.21:793][765]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-04.35.21:796][765]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-04.35.23:851][245]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-04.35.28:780][392]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-04.35.43:705][953]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-04.35.48:705][154]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-04.35.48:717][155]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.35.48:766][155]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.35.49:161][155]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.35.49:166][155]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.35.49:233][155]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-04.35.49:297][155]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-04.35.55:846][623]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-04.35.55:876][623]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.35.56:496][768]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.35.56:505][768]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.37.15:531][717]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.37.16:066][846]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.37.16:081][846]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-04.37.16:121][846]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.37.16:437][912]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.GameMode.GoldenStriker GameModeGoldenStriker
+[2026.10.19-04.37.47:675][388]LogSCGameFlow: Display: GameFlow : GameFlow.States.GameMode.GoldenStriker, GameFlow.States.Menu Main Back
+[2026.10.19-04.37.47:924][448]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.37.47:929][448]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.37.51:727][360]LogSlcpSos: Display: Match found
+[2026.10.19-04.37.51:731][361]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.37.51:731][361]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.38.09:268][528]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Hydraulic/StadiumHydraulic_73x49_Night_Main
+[2026.10.19-04.38.09:628][528]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.38.09:748][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.38.09:748][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.38.11:149][776]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.38.16:221][968]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.38.19:956][857]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.38.19:962][857]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.38.20:606][ 13]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.38.20:607][ 13]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.38.21:642][261]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.38.24:641][981]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.38.44:312][702]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.38.44:519][750]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.38.47:817][540]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.38.48:536][703]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.38.48:735][732]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.38.50:566][168]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.38.53:535][880]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.38.53:539][880]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.38.54:533][120]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.38.56:774][656]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.38.57:504][833]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.38.57:796][903]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.39.17:103][527]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.39.17:309][575]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.39.20:609][365]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.39.21:529][567]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.39.26:334][711]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.39.26:335][711]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.39.27:358][958]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.39.29:121][379]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.39.29:867][560]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.39.30:329][671]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.40.12:823][672]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.40.13:028][720]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.40.16:329][511]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.40.17:223][715]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.40.21:183][644]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.40.21:185][644]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.40.22:258][893]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.40.25:232][588]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.41.00:856][136]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.41.02:240][470]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.41.23:848][656]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.41.24:055][704]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.41.27:360][494]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.41.28:252][679]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.41.30:348][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.41.30:349][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.41.30:349][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-04.41.30:349][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-04.41.30:353][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-04.41.32:373][660]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-04.41.37:337][831]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-04.41.41:659][823]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.Rematch.Timeout Back To Menu
+[2026.10.19-04.41.41:671][824]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.41.41:704][824]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.41.42:103][824]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.41.42:108][824]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.41.42:108][824]LogSCGameFlow: Display: GameFlow : GameFlow.States.Rematch.Timeout, GameFlow.States.LeaveMatch Client
+[2026.10.19-04.41.42:109][824]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.LeaveMatch None
+[2026.10.19-04.41.42:180][825]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.MainTabNavigation OK
+[2026.10.19-04.41.42:211][825]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.41.45:135][443]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.GameMode.GoldenStriker GameModeGoldenStriker
+[2026.10.19-04.41.45:889][625]LogSCGameFlow: Display: GameFlow : GameFlow.States.GameMode.GoldenStriker, GameFlow.States.Menu Main Back
+[2026.10.19-04.41.46:007][654]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.41.46:014][654]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.42.58:530][ 52]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.43.00:452][513]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.43.00:465][513]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-04.43.00:508][513]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.43.11:881][218]LogSlcpSos: Display: Match found
+[2026.10.19-04.43.11:884][219]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.43.11:884][219]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.43.29:095][324]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Wind/StadiumWind_73x49_Day_Main
+[2026.10.19-04.43.29:406][324]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.43.29:541][327]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.43.29:541][327]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.43.30:412][443]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.43.35:489][633]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.43.39:221][516]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.43.39:226][516]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.43.39:300][536]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.43.39:301][536]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.43.40:401][798]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.43.43:342][504]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.43.51:075][360]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.43.51:281][408]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.43.54:580][200]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.43.55:452][405]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.43.59:436][364]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.43.59:438][364]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.44.00:447][607]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.44.03:451][328]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.45.10:964][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.45.11:171][578]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.45.14:469][370]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.45.15:369][575]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.45.19:327][512]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.45.19:330][512]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.45.20:356][759]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.45.23:357][480]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.45.42:519][ 79]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.45.42:726][127]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.45.46:026][919]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.45.46:926][124]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.45.50:880][ 73]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.45.50:881][ 73]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.45.51:953][331]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.45.54:891][ 36]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.46.07:865][150]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.46.08:069][198]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.46.11:370][990]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.46.12:242][178]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.46.16:227][125]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.46.16:228][125]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.46.16:238][128]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-04.46.16:238][128]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-04.46.16:241][128]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-04.46.18:268][606]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-04.46.23:226][776]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-04.46.38:149][329]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-04.46.43:145][529]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-04.46.43:156][530]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.46.43:188][530]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.46.43:599][530]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.46.43:604][530]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.46.43:671][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-04.46.43:732][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-04.46.56:075][387]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-04.46.56:107][387]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.46.58:868][ 39]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.GameMode.GoldenStriker GameModeGoldenStriker
+[2026.10.19-04.47.00:258][376]LogSCGameFlow: Display: GameFlow : GameFlow.States.GameMode.GoldenStriker, GameFlow.States.Menu Main Back
+[2026.10.19-04.47.00:499][434]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.47.00:506][434]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.49.38:777][397]LogSlcpSos: Display: Match found
+[2026.10.19-04.49.38:781][398]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.49.38:781][398]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.49.50:901][282]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Night_Main
+[2026.10.19-04.49.51:265][282]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.49.51:416][290]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.49.51:468][290]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.49.54:623][957]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.49.56:747][434]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.49.57:314][571]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.50.02:364][770]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.50.06:122][670]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.50.06:128][670]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.50.06:318][718]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.50.06:319][718]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.50.07:403][978]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.50.07:880][ 90]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.50.08:485][237]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.50.08:870][328]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.50.09:381][452]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.50.10:355][686]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.50.54:868][369]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.50.55:075][417]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.50.58:372][209]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.50.59:271][414]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.51.04:496][648]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.51.04:498][648]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.51.05:547][900]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.51.08:549][621]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.52.15:374][659]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.52.15:580][707]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.52.18:878][499]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.52.19:774][704]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.52.27:600][582]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.52.27:602][582]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.52.28:649][834]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.52.30:152][193]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.52.30:861][365]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.52.31:648][554]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.53.41:537][327]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.53.41:743][375]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.53.45:041][167]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.53.45:936][370]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.53.50:764][512]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.53.50:765][512]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.53.51:794][760]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.53.54:736][466]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.54.11:469][482]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.54.11:676][530]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.54.14:977][323]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.54.15:875][528]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.54.19:083][292]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.54.20:234][568]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.54.21:100][775]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.54.21:103][775]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.54.22:177][ 34]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.54.24:308][544]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.54.25:056][725]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.54.25:151][748]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.54.26:186][995]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.54.26:664][111]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.54.58:062][639]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.54.58:266][687]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.55.01:566][479]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.55.02:465][681]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.55.06:152][566]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.55.06:153][566]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.55.07:130][781]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.55.10:118][484]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.55.19:295][684]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-04.55.19:296][684]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-04.55.19:299][684]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-04.55.21:326][164]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-04.55.26:273][333]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-04.55.26:305][334]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.Rematch.Timeout Back To Menu
+[2026.10.19-04.55.26:318][335]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-04.55.26:318][335]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-04.55.26:722][335]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-04.55.26:727][335]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-04.55.26:727][335]LogSCGameFlow: Display: GameFlow : GameFlow.States.Rematch.Timeout, GameFlow.States.LeaveMatch Client
+[2026.10.19-04.55.26:727][335]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.LeaveMatch None
+[2026.10.19-04.55.26:813][336]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.MainTabNavigation OK
+[2026.10.19-04.55.26:844][336]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-04.55.30:673][180]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.Quickmatch Quickmatch
+[2026.10.19-04.55.31:683][425]LogSCGameFlow: Display: GameFlow : GameFlow.States.Quickmatch, GameFlow.States.Menu Main Back
+[2026.10.19-04.55.31:797][453]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-04.55.31:805][453]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-04.57.22:598][ 43]LogSlcpSos: Display: Match found
+[2026.10.19-04.57.22:603][ 44]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-04.57.22:603][ 44]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-04.57.35:242][ 47]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Day_Main
+[2026.10.19-04.57.35:554][ 47]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-04.57.35:766][ 62]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-04.57.35:766][ 62]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-04.57.36:496][108]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-04.57.41:573][272]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-04.57.45:302][160]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-04.57.45:308][160]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-04.57.45:482][204]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-04.57.45:483][204]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.57.46:520][451]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.57.49:521][170]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.58.05:816][ 79]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.58.07:705][534]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.58.18:590][145]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.58.19:210][295]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.58.20:528][610]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.58.21:360][811]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.58.24:796][636]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.58.25:003][684]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.58.28:301][476]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.58.28:808][588]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-04.58.29:165][665]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.58.30:391][962]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-04.58.36:460][417]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.58.41:825][662]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.58.42:885][916]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.58.45:856][629]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-04.59.00:986][258]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-04.59.01:936][488]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-04.59.08:831][143]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-04.59.09:037][191]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-04.59.12:336][983]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-04.59.13:232][183]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-04.59.18:454][436]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-04.59.21:776][180]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-04.59.22:803][421]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-04.59.25:803][141]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.01.01:478][102]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.01.01:685][150]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.01.04:982][942]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.01.05:879][139]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.01.11:106][391]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.01.17:264][836]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.01.18:297][ 84]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.01.19:676][413]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.01.21:150][763]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.01.21:298][802]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.02.36:302][801]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.02.36:666][890]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.02.49:889][ 62]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.02.51:686][494]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.02.53:619][958]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-05.02.53:619][958]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-05.02.53:623][958]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-05.02.55:676][438]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-05.03.00:604][601]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-05.03.15:528][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-05.03.20:524][339]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-05.03.20:536][340]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.03.20:564][340]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.03.20:976][340]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.03.20:981][340]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.03.21:054][340]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-05.03.21:119][340]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-05.03.26:355][498]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-05.03.26:385][498]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.03.27:059][652]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.03.27:067][652]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.04.26:514][915]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.04.27:422][134]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.04.29:034][520]LogSlcpSos: Display: Match found
+[2026.10.19-05.04.29:038][521]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.04.29:038][521]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-05.04.41:360][460]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Hydraulic/StadiumHydraulic_73x49_Night_Main
+[2026.10.19-05.04.41:699][460]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-05.04.41:790][461]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-05.04.41:790][461]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-05.04.47:736][690]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-05.04.52:787][890]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-05.04.56:541][787]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-05.04.56:547][787]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-05.04.56:741][836]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-05.04.56:742][836]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.04.57:826][ 96]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.05.00:770][794]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.05.10:979][242]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.05.12:827][687]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.05.13:549][859]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.05.13:980][964]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.05.15:659][367]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.05.15:866][415]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.05.19:164][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.05.20:048][332]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.05.24:692][423]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.05.30:791][844]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.05.31:892][108]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.05.34:830][788]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.06.06:057][281]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.06.06:264][329]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.06.09:565][ 38]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.06.10:452][212]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.06.13:549][954]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.06.15:813][499]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.06.18:288][ 92]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.06.22:130][902]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.06.23:204][155]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.06.26:159][849]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.06.58:322][564]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.06.58:529][612]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.07.01:829][345]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.07.02:716][523]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.07.07:955][765]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.07.13:492][ 48]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.07.14:585][306]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.07.17:522][991]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.07.19:601][485]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.07.20:143][617]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.07.48:447][409]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.07.48:654][457]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.07.51:956][204]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.07.52:845][381]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.07.58:077][619]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.07.59:672][943]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.08.00:157][ 61]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.08.03:856][946]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.08.04:946][203]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.08.07:884][900]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.08.47:207][336]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.08.47:417][384]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.08.50:717][ 63]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.08.51:591][234]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.08.56:068][304]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.09.01:221][495]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.09.02:252][737]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.09.03:480][ 21]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.09.04:037][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.09.05:248][447]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.09.36:546][952]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.09.36:753][998]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.09.40:055][685]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.09.40:940][852]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.09.48:777][733]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.09.54:125][922]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.09.55:157][164]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.09.56:509][477]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.09.57:548][729]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.09.58:154][874]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.10.26:154][589]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.10.26:364][638]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.10.29:662][393]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.10.30:565][568]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.10.34:184][436]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.10.40:263][796]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.10.41:363][ 60]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.10.44:303][749]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.11.24:951][501]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-05.11.24:951][501]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-05.11.24:954][501]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-05.11.27:005][972]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-05.11.31:935][134]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-05.11.46:865][689]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-05.11.51:863][889]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-05.11.51:874][890]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.11.51:913][890]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.11.52:316][890]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.11.52:321][890]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.11.52:389][890]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-05.11.52:451][890]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-05.11.55:316][498]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-05.11.55:347][498]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.11.55:881][616]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.11.55:889][616]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.12.49:511][486]LogSlcpSos: Display: Match found
+[2026.10.19-05.12.49:515][487]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.12.49:515][487]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-05.13.02:386][559]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Night_Main
+[2026.10.19-05.13.02:719][559]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-05.13.02:828][561]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-05.13.02:828][561]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-05.13.09:129][949]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-05.13.14:179][140]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-05.13.17:934][ 39]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-05.13.17:941][ 39]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-05.13.18:118][ 84]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-05.13.18:119][ 84]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.13.18:224][108]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.13.18:926][278]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.13.19:220][348]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.13.22:157][ 52]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.15.26:994][ 11]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.15.29:479][609]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.17.17:880][625]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.17.18:086][673]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.17.21:384][465]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.17.22:281][670]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.17.27:508][924]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.17.33:614][330]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.17.34:648][578]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.17.37:648][295]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.17.44:882][ 30]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.17.45:088][ 78]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.17.48:385][870]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.17.49:279][ 74]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.17.54:504][328]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.18.00:538][748]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.18.00:620][771]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-05.18.00:620][771]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-05.18.00:624][771]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-05.18.02:674][251]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-05.18.07:602][415]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-05.18.22:531][978]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.MatchStats.Ready Next
+[2026.10.19-05.18.27:528][178]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.Ready, GameFlow.States.MatchStats.ToMainMenuResults Back To Menu
+[2026.10.19-05.18.27:539][179]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.18.27:577][179]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.18.27:964][179]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.18.27:969][179]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.18.28:037][179]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.ToMainMenuResults, GameFlow.States.MainMenuMatchResults Client
+[2026.10.19-05.18.28:100][179]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainMenuMatchResults None
+[2026.10.19-05.19.23:101][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainMenuMatchResults, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-05.19.23:132][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.19.23:243][299]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.19.23:252][299]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.19.39:939][306]LogSlcpSos: Display: Match found
+[2026.10.19-05.19.39:944][307]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.19.39:944][307]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-05.19.52:474][286]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Coliseum/StadiumColiseum_73x49_Day_Main
+[2026.10.19-05.19.52:821][286]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-05.19.52:911][287]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-05.19.52:911][287]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Prematch.Waiting WaitingToStart
+[2026.10.19-05.20.00:371][883]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Waiting, GameFlow.States.MatchStart.LockerRoom Next
+[2026.10.19-05.20.05:420][ 83]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.LockerRoom, GameFlow.States.MatchStart.Corridor Next
+[2026.10.19-05.20.09:177][983]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Corridor, GameFlow.States.MatchStart.Stadium Next
+[2026.10.19-05.20.09:183][983]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStart.Stadium, GameFlow.States.Prematch.Showcase Next
+[2026.10.19-05.20.09:295][ 12]LogSCGameFlow: Display: GameFlow : GameFlow.States.Prematch.Showcase, GameFlow.States.CheckMissingPlayerToStart Next
+[2026.10.19-05.20.09:296][ 12]LogSCGameFlow: Display: GameFlow : GameFlow.States.CheckMissingPlayerToStart, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.20.10:363][268]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.20.13:325][956]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.20.24:925][737]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.20.27:183][281]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.20.37:696][804]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.20.37:907][853]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.20.41:205][644]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.20.42:077][834]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.20.44:012][293]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.20.44:943][517]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.20.46:028][776]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.20.49:634][564]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.20.52:110][149]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.20.52:302][195]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.20.53:145][397]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.20.54:833][801]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.20.56:080][102]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.20.56:142][117]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.21.50:167][ 83]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.21.50:374][131]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.21.53:676][924]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.21.54:561][129]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.22.02:402][  9]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.22.08:478][411]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.22.09:557][670]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.22.10:996][ 13]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.22.11:779][203]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.22.12:512][379]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.23.19:637][485]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.23.20:341][656]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.23.50:470][886]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.23.50:680][935]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.23.53:978][727]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.23.54:864][924]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.23.56:835][396]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.23.58:496][795]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.23.58:576][797]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.24.04:577][199]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.24.04:781][246]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.24.05:661][459]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.24.07:033][788]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.24.08:615][168]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.24.29:886][273]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.24.30:092][321]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.24.33:393][112]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.24.34:279][309]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.24.37:912][181]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.24.43:993][580]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.24.45:042][831]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.24.48:031][547]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.25.08:431][443]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.25.08:637][491]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.25.11:937][282]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.25.12:827][480]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.25.16:755][422]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.25.22:827][821]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.25.23:874][ 72]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.25.26:861][789]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.25.41:957][412]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.25.42:163][460]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.25.45:461][252]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.25.45:902][349]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.25.46:349][444]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.25.47:089][622]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.25.51:588][700]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.25.57:690][114]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.25.57:739][126]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-05.25.57:740][126]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-05.25.57:744][126]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-05.25.59:790][605]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-05.26.04:722][769]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-05.26.08:246][597]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.Rematch.Timeout Back To Menu
+[2026.10.19-05.26.08:257][598]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.26.08:283][598]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.26.08:749][598]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.26.08:754][598]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.26.08:755][598]LogSCGameFlow: Display: GameFlow : GameFlow.States.Rematch.Timeout, GameFlow.States.LeaveMatch Client
+[2026.10.19-05.26.08:755][598]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.LeaveMatch None
+[2026.10.19-05.26.08:834][599]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.MainTabNavigation OK
+[2026.10.19-05.26.08:864][599]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.26.11:873][254]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.26.11:881][254]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.26.34:574][696]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.26.38:583][659]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.26.38:596][659]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-05.26.38:608][659]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.26.39:852][956]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation SeasonPass
+[2026.10.19-05.26.39:917][956]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.SeasonPass.Chapters SeasonPass
+[2026.10.19-05.26.40:367][ 22]LogSCGameFlow: Display: GameFlow : GameFlow.States.SeasonPass.Chapters, GameFlow.States.MainTabNavigation Home
+[2026.10.19-05.26.40:398][ 22]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.26.44:894][ 89]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.26.44:894][ 89]LogNet: Browse: /Game/Maps/PlayableIntro/Act1/PlayableIntro_Main
+[2026.10.19-05.26.44:935][ 89]LogLoad: LoadMap: /Game/Maps/PlayableIntro/Act1/PlayableIntro_Main
+[2026.10.19-05.26.45:152][ 89]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.26.45:155][ 89]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.26.45:550][ 89]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.PlayableIntro PlayableIntro
+[2026.10.19-05.26.49:446][951]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Tuto Menu TutoMenu
+[2026.10.19-05.26.51:113][354]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Tuto Menu, GameFlow.States.In Match Menu.Idle Back To Menu
+[2026.10.19-05.26.51:116][354]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.26.51:116][354]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.26.51:126][354]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.26.51:502][354]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.26.51:507][354]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.26.51:531][354]LogSCGameFlow: Display: GameFlow : GameFlow.States.PlayableIntro, GameFlow.States.MainTabNavigation BackToMenu
+[2026.10.19-05.26.51:573][354]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.26.56:905][560]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.Menu Practice Practice
+[2026.10.19-05.27.00:745][483]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.27.00:745][483]LogNet: Browse: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.27.00:754][483]LogLoad: LoadMap: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.27.01:069][483]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.27.01:075][483]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.27.01:075][483]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice, GameFlow.States.Menu Practice.Pass.Workshop01 PassWorkshop01
+[2026.10.19-05.27.36:176][829]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.Pass.Workshop01, GameFlow.States.Menu Practice.WorkshopEnd WorkshopEnd
+[2026.10.19-05.27.37:207][ 78]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.27.37:207][ 78]LogNet: Browse: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.27.37:216][ 78]LogLoad: LoadMap: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.27.37:515][ 78]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.27.37:522][ 78]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.27.37:523][ 78]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.WorkshopEnd, GameFlow.States.Menu Practice.Pass.Workshop01 None
+[2026.10.19-05.28.11:544][164]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.Pass.Workshop01, GameFlow.States.Menu Practice.WorkshopEnd WorkshopEnd
+[2026.10.19-05.28.15:984][231]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.28.15:984][231]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.28.15:993][231]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.28.16:352][231]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.28.16:357][231]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.28.16:381][231]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.WorkshopEnd, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-05.28.16:422][231]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.28.22:753][677]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.Menu Practice Practice
+[2026.10.19-05.28.27:249][759]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.28.27:249][759]LogNet: Browse: /Game/Maps/Tutorials/Tutorial_Pass
+[2026.10.19-05.28.27:259][759]LogLoad: LoadMap: /Game/Maps/Tutorials/Tutorial_Pass
+[2026.10.19-05.28.27:590][759]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.28.27:598][759]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.28.27:598][759]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice, GameFlow.States.Menu Practice.Pass Pass
+[2026.10.19-05.29.37:870][533]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.Pass, GameFlow.States.In Tuto Menu.End.Pass Next
+[2026.10.19-05.29.40:195][ 93]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.29.40:195][ 93]LogNet: Browse: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.29.40:205][ 93]LogLoad: LoadMap: /Game/Maps/Workshops/Workshop_WhackAMole_Main
+[2026.10.19-05.29.40:519][ 93]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.29.40:527][ 93]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.29.40:528][ 93]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Tuto Menu.End.Pass, GameFlow.States.Menu Practice.Pass.Workshop01 Workshop01
+[2026.10.19-05.30.17:931][994]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.Pass.Workshop01, GameFlow.States.Menu Practice.WorkshopEnd WorkshopEnd
+[2026.10.19-05.30.24:958][681]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.30.24:958][681]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.30.24:968][681]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.30.25:342][681]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.30.25:347][681]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.30.25:370][681]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Practice.WorkshopEnd, GameFlow.States.MainTabNavigation Back To Menu
+[2026.10.19-05.30.25:405][681]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.30.27:879][206]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.30.27:888][206]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.30.40:333][189]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.30.42:672][751]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.30.42:684][751]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-05.30.42:697][751]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.30.44:694][226]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.Quickmatch Quickmatch
+[2026.10.19-05.30.45:896][518]LogSCGameFlow: Display: GameFlow : GameFlow.States.Quickmatch, GameFlow.States.Menu Main Back
+[2026.10.19-05.30.47:186][828]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.30.47:192][828]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.30.48:178][ 60]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.30.48:574][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.30.48:591][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-05.30.48:603][156]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.30.50:216][538]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.Quickmatch Quickmatch
+[2026.10.19-05.31.11:481][631]LogSCGameFlow: Display: GameFlow : GameFlow.States.Quickmatch, GameFlow.States.Menu Main Back
+[2026.10.19-05.31.11:738][693]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.31.11:743][693]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.33.33:103][617]LogSlcpSos: Display: Match found
+[2026.10.19-05.33.33:105][618]LogGameMode: Display: Match State Changed from InProgress to LeavingMap
+[2026.10.19-05.33.33:105][618]LogNet: Browse: 203.0.113.10:7777/Game/Maps/InitialBlankMap
+[2026.10.19-05.33.45:960][685]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Geothermic/StadiumGeothermic_73x49_Day_Main
+[2026.10.19-05.33.46:316][685]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.PostClientTravel.InitialReplication ClientTravel
+[2026.10.19-05.33.46:487][694]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.InitialReplication, GameFlow.States.PostClientTravel.GoToMatchState Next
+[2026.10.19-05.33.46:488][694]LogSCGameFlow: Display: GameFlow : GameFlow.States.PostClientTravel.GoToMatchState, GameFlow.States.Match InMatch
+[2026.10.19-05.33.46:488][694]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Match.Countdown CountdownStart
+[2026.10.19-05.33.47:199][784]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.34.06:013][268]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.07:717][679]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.34.12:219][758]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.12:560][841]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.34.20:273][692]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.34.20:479][740]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.34.23:777][532]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.34.24:681][737]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.34.24:875][783]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.27:152][331]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.34.29:903][990]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.34.31:640][336]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.34.32:416][514]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.32:676][578]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.34.33:493][774]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.34.35:675][298]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.34.45:380][622]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.46:048][784]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.34.53:576][589]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.34.54:171][733]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.35.04:724][266]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.Celebration.FreeRun PostGoal
+[2026.10.19-05.35.04:930][314]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.FreeRun, GameFlow.States.Celebration.Qte Next
+[2026.10.19-05.35.08:236][104]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Qte, GameFlow.States.Celebration.QteEnd Next
+[2026.10.19-05.35.08:577][188]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.35.09:121][312]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.QteEnd, GameFlow.States.Celebration.Finisher Next
+[2026.10.19-05.35.11:968][996]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.35.12:367][ 85]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.35.12:989][234]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.35.14:362][562]LogSCGameFlow: Display: GameFlow : GameFlow.States.Celebration.Finisher, GameFlow.States.Replay Next
+[2026.10.19-05.35.20:441][951]LogSCGameFlow: Display: GameFlow : GameFlow.States.Replay, GameFlow.States.Match.Synchro Next
+[2026.10.19-05.35.21:312][158]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu.PlayerScore Score
+[2026.10.19-05.35.21:542][215]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Synchro, GameFlow.States.Match.Countdown Countdown
+[2026.10.19-05.35.22:685][487]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.PlayerScore, GameFlow.States.In Match Menu.Idle Back
+[2026.10.19-05.35.24:479][916]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match.Countdown, GameFlow.States.Match CountdownOver
+[2026.10.19-05.37.06:051][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.Match, GameFlow.States.EndMatchWhistle MatchEnded
+[2026.10.19-05.37.06:051][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.EndMatchWhistle, GameFlow.States.MatchEnd Client
+[2026.10.19-05.37.06:054][280]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd, GameFlow.States.MatchEnd.Default CustomMatch
+[2026.10.19-05.37.08:104][761]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchEnd.Default, GameFlow.States.VictoryMoods.Default Next
+[2026.10.19-05.37.08:973][963]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.37.09:556][102]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.37.13:036][919]LogSCGameFlow: Display: GameFlow : GameFlow.States.VictoryMoods.Default, GameFlow.States.MatchStats.RematchCountdown Next
+[2026.10.19-05.37.14:870][325]LogSCGameFlow: Display: GameFlow : GameFlow.States.MatchStats.RematchCountdown, GameFlow.States.Rematch.Timeout Back To Menu
+[2026.10.19-05.37.14:882][326]LogNet: Browse: /Game/Maps/MainMenuMap
+[2026.10.19-05.37.14:915][326]LogLoad: LoadMap: /Game/Maps/MainMenuMap
+[2026.10.19-05.37.15:361][326]LogGameMode: Display: Match State Changed from EnteringMap to WaitingToStart
+[2026.10.19-05.37.15:366][326]LogGameMode: Display: Match State Changed from WaitingToStart to InProgress
+[2026.10.19-05.37.15:367][326]LogSCGameFlow: Display: GameFlow : GameFlow.States.Rematch.Timeout, GameFlow.States.LeaveMatch Client
+[2026.10.19-05.37.15:367][326]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.LeaveMatch None
+[2026.10.19-05.37.15:441][327]LogSCGameFlow: Display: GameFlow : GameFlow.States.LeaveMatch, GameFlow.States.MainTabNavigation OK
+[2026.10.19-05.37.15:472][327]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.37.17:870][850]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFlow.States.MainTabNavigation Freeplay
+[2026.10.19-05.37.17:879][850]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Free Play Freeplay
+[2026.10.19-05.38.01:300][267]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu.Idle, GameFlow.States.In Match Menu Menu
+[2026.10.19-05.38.01:735][372]LogSCGameFlow: Display: GameFlow : GameFlow.States.In Match Menu, GameFlow.States.In Match Menu.Idle Close
+[2026.10.19-05.38.01:747][372]LogSCGameFlow: Display: GameFlow : GameFlow.States.Free Play, GameFlow.States.MainTabNavigation ReturnToMenu
+[2026.10.19-05.38.01:759][372]LogSCGameFlow: Display: GameFlow : GameFlow.States.MainTabNavigation, GameFlow.States.Menu Main Home
+[2026.10.19-05.38.03:078][686]LogSCGameFlow: Display: GameFlow : GameFlow.States.Menu Main, GameFLow.States.MenuParameter Parameter
+[2026.10.19-05.38.04:704][878]LogExit: Preparing to exit.

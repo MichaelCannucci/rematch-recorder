@@ -1,0 +1,17 @@
+[Unit]
+Description=Record Rematch custom matches
+PartOf=graphical-session.target
+After=graphical-session.target pipewire.service pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.cargo/bin/rematch-recorder run
+Restart=on-failure
+RestartSec=5
+# SIGTERM goes to the daemon only; it then SIGINTs gpu-screen-recorder so an
+# in-progress recording is finalized instead of cut off.
+KillMode=mixed
+TimeoutStopSec=25
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=graphical-session.target
