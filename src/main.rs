@@ -50,8 +50,6 @@ enum Cmd {
     Resume,
     /// Show whether recording is paused.
     Status,
-    /// Choose the game window to record (once; Rematch must be running).
-    PickWindow,
     /// Print the effective configuration.
     Config,
 }
@@ -72,7 +70,6 @@ fn main() -> Result<()> {
         Cmd::Pause { duration } => pause::pause_cmd(&cfg, duration.as_deref()),
         Cmd::Resume => pause::resume_cmd(&cfg),
         Cmd::Status => pause::status_cmd(&cfg),
-        Cmd::PickWindow => recorder::pick_window(&cfg),
         Cmd::Config => {
             print!("{}", toml::to_string_pretty(&cfg)?);
             match cfg.resolve_log_path() {

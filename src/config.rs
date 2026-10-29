@@ -15,10 +15,10 @@ pub struct Config {
     pub log_path: Option<PathBuf>,
     pub output_dir: PathBuf,
     pub recorder: String,
-    /// gpu-screen-recorder `-w`: `portal` records just the game window (pick it
-    /// once with `pick-window`); a monitor name such as `DP-1` records the screen.
+    /// gpu-screen-recorder `-w`: `portal` records just the game window (the
+    /// portal's picker pops up the first time); a monitor name such as `DP-1` records the screen.
     pub capture: String,
-    /// Used when window capture doesn't start, e.g. the saved choice was lost.
+    /// Used when window capture doesn't start, e.g. the picker was dismissed or ignored.
     pub fallback_capture: String,
     pub portal_timeout_secs: u64,
     /// Where the portal's saved window choice (restore token) is kept.
@@ -59,7 +59,7 @@ impl Default for Config {
             recorder: "gpu-screen-recorder".into(),
             capture: "portal".into(),
             fallback_capture: "DP-1".into(),
-            portal_timeout_secs: 10,
+            portal_timeout_secs: 30,
             portal_token: dirs::config_dir()
                 .unwrap_or_else(|| PathBuf::from(".config"))
                 .join("rematch-recorder/portal-token"),

@@ -7,7 +7,7 @@ use std::process::{Child, Command, ExitStatus, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result};
 use nix::sys::signal::{Signal, kill};
 use nix::unistd::Pid;
 
@@ -110,34 +110,6 @@ impl Recorder {
         }
         elapsed
     }
-}
-
-/// One-time setup for window capture: lets the user choose the game window in
-/// the portal's picker and saves that choice, so matches never prompt.
-pub fn pick_window(cfg: &Config) -> Result<()> {
-    if !crate::daemon::game_running(&cfg.game_process) {
-        bail!("start Rematch first so its window can be picked");
-    }
-    // A saved choice would be restored silently, so drop it to get the picker.
-    let _ = fs::remove_file(&cfg.portal_token);
-    let probe = std::env::temp_dir().join(format!("rematch-recorder-pick-{}.mkv", std::process::id()));
-    println!("Choose the Rematch window (not a monitor) in the screen-share dialog...");
-    let mut rec = Recorder::start(cfg, PORTAL, &probe)?;
-    let deadline = Instant::now() + Duration::from_secs(120);
-    while !rec.has_output() && rec.exited().is_none() && Instant::now() < deadline {
-        thread::sleep(Duration::from_millis(200));
-    }
-    if !rec.has_output() {
-        rec.abandon();
-        bail!("no window was picked");
-    }
-    rec.stop();
-    let _ = fs::remove_file(&probe);
-    if !cfg.portal_token.exists() {
-        bail!("the portal didn't hand out a restore token; is allow_token_by_default set in xdph.conf?");
-    }
-    println!("Saved to {}. Recordings will capture that window from now on.", cfg.portal_token.display());
-    Ok(())
 }
 
 #[cfg(test)]
