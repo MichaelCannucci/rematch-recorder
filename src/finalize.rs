@@ -12,7 +12,7 @@ use crate::notify;
 use crate::session::{self, Session, format_duration};
 use crate::tracker::StopReason;
 
-pub fn finalize(cfg: &Config, session: &Session, video: &Path, duration: Duration, reason: StopReason) {
+pub fn finalize(cfg: &Config, session: &Session, video: &Path, screenshot: &Path, duration: Duration, reason: StopReason) {
     if duration < Duration::from_secs(cfg.min_duration_secs) {
         log::info!(
             "discarding {} ({} is under the {}s minimum)",
@@ -43,9 +43,8 @@ pub fn finalize(cfg: &Config, session: &Session, video: &Path, duration: Duratio
     if cfg.scoreboard
         && let Some(at) = session.scoreboard_at(duration, Duration::from_millis(cfg.scoreboard_delay_ms))
     {
-        let png = scoreboard_path(video);
-        match grab_frame(video, at, &png) {
-            Ok(()) => scoreboard = png.file_name().map(|n| n.to_string_lossy().into_owned()),
+        match grab_frame(video, at, screenshot) {
+            Ok(()) => scoreboard = Some(screenshot.display().to_string()),
             Err(e) => log::warn!("scoreboard screenshot for {}: {e:#}", video.display()),
         }
     }
@@ -99,6 +98,9 @@ fn write_chapters(video: &Path, metadata: &str) -> Result<()> {
 
 /// Saves the frame at `at` as a full-resolution PNG.
 fn grab_frame(video: &Path, at: Duration, png: &Path) -> Result<()> {
+    if let Some(dir) = png.parent() {
+        fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
+    }
     let status = Command::new("ffmpeg")
         .args(["-nostdin", "-y", "-loglevel", "error", "-ss", &format!("{:.3}", at.as_secs_f64()), "-i"])
         .arg(video)
@@ -114,12 +116,6 @@ fn grab_frame(video: &Path, at: Duration, png: &Path) -> Result<()> {
         bail!("no frame at {at:?}");
     }
     Ok(())
-}
-
-/// `dir/name.mkv` -> `dir/name_scoreboard.png`
-fn scoreboard_path(video: &Path) -> PathBuf {
-    let stem = video.file_stem().unwrap_or_default().to_string_lossy();
-    video.with_file_name(format!("{stem}_scoreboard.png"))
 }
 
 /// `dir/name.mkv` -> `dir/name.<suffix>`, hidden so players don't list it.

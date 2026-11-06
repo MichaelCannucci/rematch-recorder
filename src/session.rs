@@ -11,6 +11,8 @@ use crate::tracker::{MarkerKind, StopReason};
 #[derive(Debug, Clone)]
 pub struct Session {
     pub map: String,
+    /// Which match of the custom game this is (rematches count up from 1).
+    pub game: u32,
     /// Log timestamp of the start; marker offsets are measured from here.
     pub start_ts: NaiveDateTime,
     pub started_at: DateTime<Local>,
@@ -29,6 +31,7 @@ pub struct Chapter {
 #[derive(Debug, Serialize)]
 pub struct Sidecar<'a> {
     pub map: &'a str,
+    pub game: u32,
     pub started_at: String,
     pub duration_secs: f64,
     pub completed: bool,
@@ -36,7 +39,7 @@ pub struct Sidecar<'a> {
     pub end_reason: StopReason,
     pub late_start: bool,
     pub markers: Vec<SidecarMarker>,
-    /// File name of the end-of-match scoreboard screenshot, if one was taken.
+    /// Path of the end-of-match scoreboard screenshot, if one was taken.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scoreboard: Option<String>,
 }
@@ -48,8 +51,8 @@ pub struct SidecarMarker {
 }
 
 impl Session {
-    pub fn new(map: String, start_ts: NaiveDateTime, late_start: bool) -> Self {
-        Session { map, start_ts, started_at: Local::now(), markers: Vec::new(), late_start }
+    pub fn new(map: String, game: u32, start_ts: NaiveDateTime, late_start: bool) -> Self {
+        Session { map, game, start_ts, started_at: Local::now(), markers: Vec::new(), late_start }
     }
 
     pub fn mark(&mut self, kind: MarkerKind, ts: NaiveDateTime) {
@@ -94,6 +97,7 @@ impl Session {
     pub fn sidecar(&self, duration: Duration, end_reason: StopReason) -> Sidecar<'_> {
         Sidecar {
             map: &self.map,
+            game: self.game,
             started_at: self.started_at.to_rfc3339_opts(chrono::SecondsFormat::Secs, false),
             duration_secs: round_ms(duration),
             completed: self.completed(),
@@ -171,7 +175,7 @@ mod tests {
     }
 
     fn sample() -> Session {
-        let mut s = Session::new("Hydraulic_94x64_Night".into(), ts("02:00:00.000 2026-10-21"), false);
+        let mut s = Session::new("Hydraulic_94x64_Night".into(), 1, ts("02:00:00.000 2026-10-21"), false);
         s.mark(MarkerKind::Kickoff, ts("02:00:10.500 2026-10-21"));
         s.mark(MarkerKind::Goal(1), ts("02:01:00.000 2026-10-21"));
         s.mark(MarkerKind::FullTime, ts("02:08:00.000 2026-10-21"));

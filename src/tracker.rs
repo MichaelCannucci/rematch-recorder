@@ -1,6 +1,9 @@
 //! Pure state machine deciding when a custom match recording starts and stops.
 //! It never touches processes or files, so the daemon and `scan` share it.
 
+use std::collections::{HashMap, HashSet};
+use std::time::Duration;
+
 use chrono::NaiveDateTime;
 use serde::Serialize;
 
@@ -48,10 +51,16 @@ pub enum StopReason {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Action {
-    Start { map: String, ts: NaiveDateTime },
+    /// `players` is how many people the lobby had when the game started, if
+    /// the log said (spectators are counted).
+    Start { map: String, game: u32, players: Option<usize>, ts: NaiveDateTime },
     Marker { kind: MarkerKind, ts: NaiveDateTime },
     Stop { reason: StopReason, ts: NaiveDateTime },
 }
+
+/// A custom match is 5v5, so two lobbies sharing this many people are the
+/// same group playing on. Spectators are extra IDs on top and can't break it.
+const SAME_GROUP_PLAYERS: usize = 10;
 
 #[derive(Debug, Default)]
 pub struct Tracker {
@@ -59,15 +68,41 @@ pub struct Tracker {
     pending_map: Option<String>,
     /// `Some` while a custom match is being recorded.
     recording: Option<Recording>,
+    /// Matches joined so far in the current custom game; a fresh (non-rematch)
+    /// join starts it over at 1.
+    game: u32,
+    /// Each custom-match lobby, by party id.
+    lobbies: HashMap<String, Lobby>,
+    /// Everyone seen in the lobby the current custom game started from.
+    last_lobby: HashSet<String>,
+    /// Lobby size when the current custom game started; rematches keep it.
+    players: Option<usize>,
+    /// Matches shorter than this are deleted, so they don't take a game number.
+    min_duration: Duration,
+}
+
+#[derive(Debug, Default)]
+struct Lobby {
+    /// Everyone who was ever in it.
+    seen: HashSet<String>,
+    /// Who is in it now.
+    present: HashSet<String>,
 }
 
 #[derive(Debug)]
 struct Recording {
+    players: Option<usize>,
     map: String,
+    game: u32,
+    start: NaiveDateTime,
     goals: u32,
 }
 
 impl Tracker {
+    pub fn with_min_duration(min_duration: Duration) -> Self {
+        Tracker { min_duration, ..Tracker::default() }
+    }
+
     pub fn handle(&mut self, ev: &Event) -> Vec<Action> {
         let mut out = Vec::new();
         let ts = ev.ts;
@@ -77,12 +112,36 @@ impl Tracker {
                 self.stop(StopReason::NewMap, ts, &mut out);
                 self.pending_map = Some(map.clone());
             }
-            EventKind::CustomSessionJoined => {
+            EventKind::LobbyMember { party, member } => {
+                let lobby = self.lobbies.entry(party.clone()).or_default();
+                lobby.seen.insert(member.clone());
+                lobby.present.insert(member.clone());
+            }
+            EventKind::LobbyMemberLeft { party, member } => {
+                if let Some(lobby) = self.lobbies.get_mut(party) {
+                    lobby.present.remove(member);
+                }
+            }
+            EventKind::CustomSessionJoined { rematch, party } => {
                 if self.recording.is_none()
                     && let Some(map) = self.pending_map.take()
                 {
-                    out.push(Action::Start { map: map.clone(), ts });
-                    self.recording = Some(Recording { map, goals: 0 });
+                    // A fresh lobby with the same ten players is still the same game.
+                    let continues = *rematch || {
+                        let lobby = self.lobbies.get(party);
+                        let seen = lobby.map(|l| l.seen.clone()).unwrap_or_default();
+                        let same = seen.intersection(&self.last_lobby).count() >= SAME_GROUP_PLAYERS;
+                        self.last_lobby = seen;
+                        // Rematches move to a party the log doesn't list, so
+                        // they keep the size the lobby had.
+                        self.players = lobby.map(|l| l.present.len()).filter(|&n| n > 0);
+                        same
+                    };
+                    self.game = if continues { self.game + 1 } else { 1 };
+                    let game = self.game;
+                    let players = self.players;
+                    out.push(Action::Start { map: map.clone(), game, players, ts });
+                    self.recording = Some(Recording { map, game, players, start: ts, goals: 0 });
                 }
             }
             // In a rematch the "left" notice for the previous match arrives
@@ -119,10 +178,21 @@ impl Tracker {
         self.recording.as_ref().map(|r| r.map.as_str())
     }
 
+    /// Lobby size of the match being recorded, if known.
+    pub fn current_players(&self) -> Option<usize> {
+        self.recording.as_ref().and_then(|r| r.players)
+    }
+
+    /// Game number of the match being recorded.
+    pub fn current_game(&self) -> Option<u32> {
+        self.recording.as_ref().map(|r| r.game)
+    }
+
     /// Forget any in-progress match, e.g. after the daemon stopped the
-    /// recording on its own or the log was replaced.
+    /// recording on its own. The game count survives: the custom game goes on.
     pub fn reset(&mut self) {
-        *self = Self::default();
+        self.pending_map = None;
+        self.recording = None;
     }
 
     fn mark(&self, kind: MarkerKind, ts: NaiveDateTime, out: &mut Vec<Action>) {
@@ -132,7 +202,11 @@ impl Tracker {
     }
 
     fn stop(&mut self, reason: StopReason, ts: NaiveDateTime, out: &mut Vec<Action>) {
-        if self.recording.take().is_some() {
+        if let Some(rec) = self.recording.take() {
+            // The video of a too-short match is deleted; give its number back.
+            if (ts - rec.start).to_std().unwrap_or_default() < self.min_duration {
+                self.game = self.game.saturating_sub(1);
+            }
             out.push(Action::Stop { reason, ts });
         }
     }
@@ -156,7 +230,7 @@ mod tests {
         actions
             .iter()
             .map(|a| match a {
-                Action::Start { map, .. } => format!("start {map}"),
+                Action::Start { map, game, .. } => format!("start {map} #{game}"),
                 Action::Marker { kind, .. } => kind.label(),
                 Action::Stop { reason, .. } => format!("stop {reason:?}"),
             })
@@ -181,7 +255,7 @@ mod tests {
         assert_eq!(
             summary(&actions),
             [
-                "start Geothermic_94x64_Night", "Kickoff", "Goal 1", "Restart", "Goal 2", "Restart",
+                "start Geothermic_94x64_Night #1", "Kickoff", "Goal 1", "Restart", "Goal 2", "Restart",
                 "Full time", "Stats", "stop LeftStadium",
             ]
         );
@@ -202,7 +276,7 @@ mod tests {
         ]);
         assert_eq!(
             summary(&actions),
-            ["start Geothermic_94x64_Night", "Kickoff", "Full time", "Stats", "stop LeftStadium", "start Coliseum_94x64_Day"]
+            ["start Geothermic_94x64_Night #1", "Kickoff", "Full time", "Stats", "stop LeftStadium", "start Coliseum_94x64_Day #2"]
         );
     }
 
@@ -224,13 +298,111 @@ mod tests {
             "[2026.10.21-02.56.27:052][101]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { a }",
             GOAL, BROWSE_MENU,
         ]);
-        assert_eq!(summary(&actions), ["start Hydraulic_94x64_Night", "Goal 1", "stop LeftStadium"]);
+        assert_eq!(summary(&actions), ["start Hydraulic_94x64_Night #1", "Goal 1", "stop LeftStadium"]);
+    }
+
+    #[test]
+    fn game_number_counts_rematches_until_a_fresh_custom_game() {
+        const REMATCH: &str = "[2026.10.21-02.27.03:547][257]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { a }";
+        let mut t = Tracker::default();
+        let mut games = Vec::new();
+        for line in [LOAD_GEO, JOINED, BROWSE_MENU, LOAD_GEO, REMATCH, BROWSE_MENU, LOAD_GEO, REMATCH, BROWSE_MENU, LOAD_GEO, JOINED] {
+            for action in t.handle(&parse_line(line).unwrap()) {
+                if let Action::Start { game, .. } = action {
+                    games.push(game);
+                }
+            }
+        }
+        assert_eq!(games, [1, 2, 3, 1]);
+    }
+
+    #[test]
+    fn deleted_short_match_gives_its_number_back() {
+        let mut t = Tracker::with_min_duration(Duration::from_secs(30));
+        let mut games = Vec::new();
+        for line in [
+            LOAD_GEO, JOINED, BROWSE_MENU,
+            "[2026.10.21-02.30.00:000][1]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Wind/StadiumWind_94x64_Night_Main",
+            "[2026.10.21-02.30.00:500][2]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { a }",
+            "[2026.10.21-02.30.13:000][3]LogNet: Browse: /Game/Maps/MainMenuMap",
+            "[2026.10.21-02.30.20:000][4]LogLoad: LoadMap: 203.0.113.10:7777/Game/Maps/MainMaps/Wind/StadiumWind_94x64_Night_Main",
+            "[2026.10.21-02.30.20:500][5]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { a }",
+        ] {
+            for action in t.handle(&parse_line(line).unwrap()) {
+                if let Action::Start { game, .. } = action {
+                    games.push(game);
+                }
+            }
+        }
+        // The 13s match in the middle is deleted, so the next one reuses its number.
+        assert_eq!(games, [1, 2, 2]);
+    }
+
+    #[test]
+    fn fresh_lobby_with_the_same_ten_players_continues_the_game() {
+        let member = |party: &str, n: u32| {
+            format!("[2026.10.21-02.00.00:000][1]LogSlcpSos: Display: RetrievePartyMembersInfo: gathered data for player {{ partyId: {party}, kind: CustomMatch, memberID: p{n} }}")
+        };
+        let join = |party: &str| {
+            format!("[2026.10.21-02.00.01:000][2]LogSlcpSos: Display: NotifySessionJoined: custom match successfully notified {{ partyId: {party}, kind: CustomMatch }}")
+        };
+        let mut t = Tracker::default();
+        let mut games = Vec::new();
+        // Lobby a: players 0-9 plus a spectator. Lobby b: the same ten and a
+        // different spectator. Lobby c: only six of them.
+        let lobbies = [("a", (0..11).collect::<Vec<_>>()), ("b", (0..10).chain([20]).collect()), ("c", (0..6).chain(30..40).collect())];
+        for (party, members) in lobbies {
+            let mut lines: Vec<String> = members.into_iter().map(|n| member(party, n)).collect();
+            lines.extend([LOAD_GEO.to_string(), join(party), BROWSE_MENU.to_string()]);
+            for line in lines {
+                for action in t.handle(&parse_line(&line).unwrap()) {
+                    if let Action::Start { game, .. } = action {
+                        games.push(game);
+                    }
+                }
+            }
+        }
+        assert_eq!(games, [1, 2, 1]);
+    }
+
+    #[test]
+    fn lobby_size_counts_who_is_there_and_rematches_keep_it() {
+        let line = |what: &str, party: &str, field: &str, n: u32| {
+            format!("[2026.10.21-02.00.00:000][1]LogSlcpSos: Display: {what} {{ partyId: {party}, kind: CustomMatch, {field}: p{n} }}")
+        };
+        let join = "[2026.10.21-02.00.01:000][2]LogSlcpSos: Display: NotifySessionJoined: custom match successfully notified { partyId: a, kind: CustomMatch }";
+        const REMATCH: &str = "[2026.10.21-02.30.00:500][2]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { partyId: z }";
+        let mut lines: Vec<String> = (0..8).map(|n| line("RetrievePartyMembersInfo: gathered data for player", "a", "memberID", n)).collect();
+        lines.extend((8..12).map(|n| line("OnEosPartyMemberJoined", "a", "joiningUserId", n)));
+        lines.extend((0..2).map(|n| line("OnEosPartyMemberExited", "a", "exitedUserId", n)));
+        lines.extend([LOAD_GEO.to_string(), join.to_string(), BROWSE_MENU.to_string(), LOAD_GEO.to_string(), REMATCH.to_string()]);
+        let mut t = Tracker::default();
+        let mut sizes = Vec::new();
+        for l in lines {
+            for action in t.handle(&parse_line(&l).unwrap()) {
+                if let Action::Start { players, .. } = action {
+                    sizes.push(players);
+                }
+            }
+        }
+        assert_eq!(sizes, [Some(10), Some(10)]);
+    }
+
+    #[test]
+    fn unknown_lobby_size_is_not_zero() {
+        let mut t = Tracker::default();
+        let sizes: Vec<_> = [LOAD_GEO, JOINED]
+            .iter()
+            .flat_map(|l| t.handle(&parse_line(l).unwrap()))
+            .filter_map(|a| if let Action::Start { players, .. } = a { Some(players) } else { None })
+            .collect();
+        assert_eq!(sizes, [None]);
     }
 
     #[test]
     fn early_leave_and_game_exit() {
         let actions = run(&[LOAD_GEO, JOINED, "[2026.10.21-02.09.00:000][1]LogExit: Preparing to exit."]);
-        assert_eq!(summary(&actions), ["start Geothermic_94x64_Night", "stop GameExit"]);
+        assert_eq!(summary(&actions), ["start Geothermic_94x64_Night #1", "stop GameExit"]);
     }
 
     #[test]
@@ -241,6 +413,6 @@ mod tests {
     #[test]
     fn duplicate_join_does_not_restart() {
         let actions = run(&[LOAD_GEO, JOINED, JOINED, BROWSE_MENU]);
-        assert_eq!(summary(&actions), ["start Geothermic_94x64_Night", "stop LeftStadium"]);
+        assert_eq!(summary(&actions), ["start Geothermic_94x64_Night #1", "stop LeftStadium"]);
     }
 }

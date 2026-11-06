@@ -5,11 +5,12 @@ Automatically records every **custom match** you play in Rematch (scrims and tou
 It's a small daemon that tails the game's Unreal Engine log. When a custom match begins, it starts [gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder/about/), and it stops when you leave the stadium. Each recording gets chapters (kickoff, every goal, restart, full time, stats), a PNG of the end-of-match scoreboard, and a JSON summary next to it. Nothing touches the game process, so EasyAntiCheat isn't involved.
 
 ```
-~/Videos/Rematch/2026-10-21/22-08-48/    <day>/<start time>: one folder per match
-  2026-10-21_22-08-48_Geothermic_94x64_Night.mkv    chapters: Pre-match, Kickoff, Goal 1, Restart, …, Full time, Stats
-  2026-10-21_22-08-48_Geothermic_94x64_Night_scoreboard.png   Match Stats screen, full resolution
-  2026-10-21_22-08-48_Geothermic_94x64_Night.json   {map, started_at, duration_secs, completed, goals, markers[…], scoreboard}
+~/Videos/Rematch/
+  videos/2026-10-21/2026-10-21_22-08-48_Game-1_Geothermic_94x64_Night.mkv    chapters: Pre-match, Kickoff, Goal 1, Restart, …, Full time, Stats
+  screenshots/2026-10-21/2026-10-21_22-08-48_Game-1_Geothermic_94x64_Night.png   Match Stats screen, full resolution
 ```
+
+`Game-N` counts the matches of one custom game: the first is `Game-1`, and every rematch or reconnect after it adds one. Creating a new custom game starts over at 1, unless the new lobby shares at least 10 members with the previous one (a 5v5 group re-creating its lobby), in which case the count carries on. Matches deleted for being under `min_duration_secs` give their number back. The JSON summary (`{map, game, started_at, duration_secs, completed, goals, markers[…], scoreboard}`) is optional (`sidecar = true`) and lands next to the video.
 
 ## Setup
 
@@ -66,6 +67,7 @@ audio = ["default_output"]           # add "default_input" for your mic as a 2nd
 audio_codec = "opus"
 extra_args = []                      # passed straight to gpu-screen-recorder
 min_duration_secs = 30               # shorter recordings are deleted
+min_players = 10                     # skip custom games whose lobby starts with fewer people (0 = record all)
 max_duration_secs = 3600
 chapters = true                      # needs ffmpeg (lossless remux)
 scoreboard = true                    # PNG of the Match Stats screen, cut from the recording
@@ -83,7 +85,7 @@ I checked these markers against 68 real stadium loads (31 custom, 37 matchmade):
 | Log line | Meaning |
 |---|---|
 | `LogLoad: LoadMap: <server>/Game/Maps/MainMaps/<Area>/<Map>?…` | A stadium loaded (any mode). Only the map name is kept; the query string holds a JWT and an encryption token. |
-| `LogSlcpSos: Display: NotifySessionJoined: custom match …` | **Start recording.** Logged about 0.4 s after the load for every custom match, including rematches and reconnects. Never logged for matchmade games. |
+| `LogSlcpSos: Display: NotifySessionJoined: custom match …` | **Start recording.** Logged about 0.4 s after the load for every custom match, including rematches and reconnects. A rematch or reconnect says "Assuming reconnec or rematch" in the same line, and a new custom game doesn't, which is how the game number is counted. Never logged for matchmade games. |
 | `LogNet: Browse: …` | **Stop.** The client is leaving the stadium, either for the menu or for the next rematch server. |
 | `NotifySessionLeft: custom match`, `Match found`, `LogExit: Preparing to exit.` | Also stop. |
 | `LogSCGameFlow: Display: GameFlow : …` | Chapter markers (kickoff, `PostGoal`, replay→`Match.Synchro`, `EndMatchWhistle`, `MatchStats.RematchCountdown`). |

@@ -16,6 +16,8 @@ pub struct Scanned {
     pub session: Session,
     pub end_ts: NaiveDateTime,
     pub reason: StopReason,
+    /// People in the lobby when the game started, if the log said.
+    pub players: Option<usize>,
 }
 
 impl Scanned {
@@ -24,9 +26,10 @@ impl Scanned {
     }
 }
 
-pub fn sessions_in<'a>(lines: impl IntoIterator<Item = &'a str>) -> Vec<Scanned> {
-    let mut tracker = Tracker::default();
+pub fn sessions_in<'a>(lines: impl IntoIterator<Item = &'a str>, min_duration: Duration) -> Vec<Scanned> {
+    let mut tracker = Tracker::with_min_duration(min_duration);
     let mut current: Option<Session> = None;
+    let mut players = None;
     let mut last_ts = None;
     let mut out = Vec::new();
     for line in lines {
@@ -38,7 +41,10 @@ pub fn sessions_in<'a>(lines: impl IntoIterator<Item = &'a str>) -> Vec<Scanned>
         let Some(ev) = parse_line(line) else { continue };
         for action in tracker.handle(&ev) {
             match action {
-                Action::Start { map, ts } => current = Some(Session::new(map, ts, false)),
+                Action::Start { map, game, players: p, ts } => {
+                    players = p;
+                    current = Some(Session::new(map, game, ts, false));
+                }
                 Action::Marker { kind, ts } => {
                     if let Some(s) = &mut current {
                         s.mark(kind, ts);
@@ -46,7 +52,7 @@ pub fn sessions_in<'a>(lines: impl IntoIterator<Item = &'a str>) -> Vec<Scanned>
                 }
                 Action::Stop { reason, ts } => {
                     if let Some(session) = current.take() {
-                        out.push(Scanned { session, end_ts: ts, reason });
+                        out.push(Scanned { session, end_ts: ts, reason, players });
                     }
                 }
             }
@@ -54,7 +60,7 @@ pub fn sessions_in<'a>(lines: impl IntoIterator<Item = &'a str>) -> Vec<Scanned>
     }
     if let Some(session) = current {
         let end_ts = last_ts.unwrap_or(session.start_ts);
-        out.push(Scanned { session, end_ts, reason: StopReason::EndOfLog });
+        out.push(Scanned { session, end_ts, reason: StopReason::EndOfLog, players });
     }
     out
 }
@@ -65,22 +71,28 @@ pub fn run(cfg: &Config, files: &[PathBuf], show_chapters: bool) -> Result<()> {
     for file in files {
         let bytes = fs::read(file).with_context(|| format!("reading {}", file.display()))?;
         let text = String::from_utf8_lossy(&bytes);
-        let sessions = sessions_in(text.lines());
+        let sessions = sessions_in(text.lines(), min);
         println!("{}: {} custom match(es)", file.display(), sessions.len());
         for s in &sessions {
             let duration = s.duration();
-            let discard = duration < min;
+            let too_few = s.players.is_some_and(|n| n < cfg.min_players);
+            let discard = duration < min || too_few;
             total += 1;
             kept += usize::from(!discard);
             println!(
-                "  {}  {:<26} {:>7}  {:>2} goals  {:<10}  ended: {:?}{}",
+                "  {}  game {:>2}  {:<26} {:>7}  {:>2} goals  {:<10}  ended: {:?}{}",
                 s.session.start_ts.format("%Y-%m-%d %H:%M:%S UTC"),
+                s.session.game,
                 s.session.map,
                 format_duration(duration),
                 s.session.goals(),
                 if s.session.completed() { "full time" } else { "incomplete" },
                 s.reason,
-                if discard { "  (would discard)" } else { "" },
+                match (too_few, discard) {
+                    (true, _) => format!("  (would skip: {} in lobby)", s.players.unwrap_or(0)),
+                    (false, true) => "  (would discard)".to_string(),
+                    _ => String::new(),
+                },
             );
             if show_chapters && !discard {
                 for c in s.session.chapters(duration) {
@@ -108,7 +120,7 @@ mod tests {
 
     #[test]
     fn real_session_with_custom_and_matchmade_games() {
-        let sessions = sessions_in(CUSTOM.lines());
+        let sessions = sessions_in(CUSTOM.lines(), Duration::ZERO);
         let maps: Vec<_> = sessions.iter().map(|s| s.session.map.as_str()).collect();
         // 11 custom matches, then six matchmade games that must not appear.
         assert_eq!(
@@ -131,6 +143,6 @@ mod tests {
 
     #[test]
     fn matchmade_only_log_records_nothing() {
-        assert!(sessions_in(MATCHMADE.lines()).is_empty());
+        assert!(sessions_in(MATCHMADE.lines(), Duration::ZERO).is_empty());
     }
 }

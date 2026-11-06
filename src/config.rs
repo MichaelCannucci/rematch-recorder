@@ -33,6 +33,9 @@ pub struct Config {
     pub extra_args: Vec<String>,
     /// Recordings shorter than this are deleted (e.g. leaving in the locker room).
     pub min_duration_secs: u64,
+    /// Custom games whose lobby starts with fewer people than this aren't
+    /// recorded (10 is a full 5v5; spectators count). 0 records everything.
+    pub min_players: usize,
     pub max_duration_secs: u64,
     pub chapters: bool,
     /// Save a PNG of the end-of-match scoreboard, taken from the recording.
@@ -71,6 +74,7 @@ impl Default for Config {
             audio_codec: "opus".into(),
             extra_args: Vec::new(),
             min_duration_secs: 30,
+            min_players: 10,
             max_duration_secs: 3600,
             chapters: true,
             scoreboard: true,

@@ -13,7 +13,15 @@ pub enum EventKind {
     StadiumLoaded { map: String },
     /// The server session just joined belongs to a custom match. Matchmade
     /// games never log this, which makes it the signal for "record this".
-    CustomSessionJoined,
+    /// `rematch` is false for the first match of a custom game and true for
+    /// every rematch or reconnect after it. `party` is the lobby the players
+    /// gathered in (empty if the line doesn't say).
+    CustomSessionJoined { rematch: bool, party: String },
+    /// Someone is in the custom-match lobby `party`. Spectators are members
+    /// too; the log doesn't tell them apart from players.
+    LobbyMember { party: String, member: String },
+    /// Someone left the custom-match lobby `party`.
+    LobbyMemberLeft { party: String, member: String },
     /// The client left a custom match session.
     CustomSessionLeft,
     /// The client started travelling to another map or server.
@@ -61,6 +69,13 @@ pub fn split_prefix(line: &str) -> Option<(NaiveDateTime, &str)> {
     Some((ts, body))
 }
 
+/// Value of the first `name: value` pair in a `{ name: value, … }` message.
+fn field<'a>(msg: &'a str, name: &str) -> Option<&'a str> {
+    let rest = &msg[msg.find(&format!("{name}: "))? + name.len() + 2..];
+    let value = rest.split([',', ' ', '}']).next()?;
+    (!value.is_empty()).then_some(value)
+}
+
 fn classify(body: &str) -> Option<EventKind> {
     if let Some(transition) = body.strip_prefix(GAME_FLOW) {
         return classify_game_flow(transition);
@@ -73,7 +88,22 @@ fn classify(body: &str) -> Option<EventKind> {
     }
     if let Some(msg) = body.strip_prefix(SOS) {
         if msg.starts_with("NotifySessionJoined: custom match") {
-            return Some(EventKind::CustomSessionJoined);
+            return Some(EventKind::CustomSessionJoined {
+                rematch: msg.contains("Assuming reconnec"),
+                party: field(msg, "partyId").unwrap_or_default().to_owned(),
+            });
+        }
+        if msg.contains("kind: CustomMatch") {
+            let lobby = |id| Some((field(msg, "partyId")?.to_owned(), field(msg, id)?.to_owned()));
+            if msg.starts_with("RetrievePartyMembersInfo: gathered data for player") {
+                return lobby("memberID").map(|(party, member)| EventKind::LobbyMember { party, member });
+            }
+            if msg.starts_with("OnEosPartyMemberJoined") {
+                return lobby("joiningUserId").map(|(party, member)| EventKind::LobbyMember { party, member });
+            }
+            if msg.starts_with("OnEosPartyMemberExited") {
+                return lobby("exitedUserId").map(|(party, member)| EventKind::LobbyMemberLeft { party, member });
+            }
         }
         if msg.starts_with("NotifySessionLeft: custom match") {
             return Some(EventKind::CustomSessionLeft);
@@ -141,7 +171,7 @@ mod tests {
             "\u{feff}[2026.10.21-02.08.48:655][505]LogSlcpSos: Display: NotifySessionJoined: custom match successfully notified { system: customMatch }\r\n",
         )
         .unwrap();
-        assert_eq!(ev.kind, EventKind::CustomSessionJoined);
+        assert_eq!(ev.kind, EventKind::CustomSessionJoined { rematch: false, party: String::new() });
         assert_eq!(ev.ts.to_string(), "2026-10-21 02:08:48.655");
     }
 
@@ -167,7 +197,23 @@ mod tests {
     fn session_and_matchmaking_markers() {
         assert_eq!(
             kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: NotifySessionJoined: custom match server joined without active custom match party or rematch data. Assuming reconnec or rematch { a: b }"),
-            Some(EventKind::CustomSessionJoined)
+            Some(EventKind::CustomSessionJoined { rematch: true, party: String::new() })
+        );
+        assert_eq!(
+            kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: NotifySessionJoined: custom match successfully notified { currentState: InParty, partyId: ab12, kind: CustomMatch, leaderID: c3 }"),
+            Some(EventKind::CustomSessionJoined { rematch: false, party: "ab12".into() })
+        );
+        assert_eq!(
+            kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: RetrievePartyMembersInfo: gathered data for player { currentState: InParty, partyId: ab12, kind: CustomMatch, leaderID: c3, memberID: d4, function: X, firstParty: STEAM }"),
+            Some(EventKind::LobbyMember { party: "ab12".into(), member: "d4".into() })
+        );
+        assert_eq!(
+            kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: OnEosPartyMemberExited { partyId: ab12, kind: CustomMatch, exitedUserId: d4, localUserId: e5 }"),
+            Some(EventKind::LobbyMemberLeft { party: "ab12".into(), member: "d4".into() })
+        );
+        assert_eq!(
+            kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: RetrievePartyMembersInfo: gathered data for player { partyId: ab12, kind: Squad, memberID: d4 }"),
+            None
         );
         assert_eq!(
             kind("[2026.10.21-02.16.52:247][889]LogSlcpSos: Display: NotifySessionLeft: custom match successfully notified { a: b }"),

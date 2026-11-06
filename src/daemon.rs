@@ -51,10 +51,11 @@ pub fn run(cfg: Config) -> Result<()> {
     }
 
     let poll = Duration::from_millis(cfg.poll_ms.max(50));
+    let min_duration_secs = cfg.min_duration_secs;
     let mut daemon = Daemon {
         cfg: Arc::new(cfg),
         tailer: Tailer::new(log_path),
-        tracker: Tracker::default(),
+        tracker: Tracker::with_min_duration(Duration::from_secs(min_duration_secs)),
         active: None,
         finalizers: Vec::new(),
         read_error: false,
@@ -105,6 +106,8 @@ struct Daemon {
 struct Active {
     recorder: Recorder,
     session: Session,
+    /// Where the end-of-match scoreboard PNG goes.
+    screenshot: PathBuf,
     /// Only watch for the game exiting if we could see it when recording began,
     /// so a renamed executable can't make every recording stop after 5s.
     watch_game: bool,
@@ -128,6 +131,8 @@ impl Daemon {
         let Some(map) = self.tracker.current_map().map(str::to_owned) else { return Ok(()) };
         if self.pause.is_some() {
             info!("custom match in progress on {map}, but recording is paused");
+        } else if self.too_few_players(self.tracker.current_players()) {
+            self.skip_small_lobby(&map, self.tracker.current_players());
         } else if game_running(&self.cfg.game_process) {
             info!("custom match already in progress on {map}; recording from now");
             self.start_recording(map, true);
@@ -162,7 +167,7 @@ impl Daemon {
             TailItem::Rotated => {
                 info!("game log was replaced (game restarted)");
                 self.stop_recording(StopReason::LogRotated);
-                self.tracker.reset();
+                self.tracker = Tracker::with_min_duration(Duration::from_secs(self.cfg.min_duration_secs));
             }
             TailItem::Line(line) => {
                 let Some(ev) = parse_line(&line) else { return };
@@ -170,6 +175,9 @@ impl Daemon {
                     match action {
                         Action::Start { map, .. } if self.pause.is_some() => {
                             info!("recording is paused; skipping custom match on {map}");
+                        }
+                        Action::Start { map, players, .. } if self.too_few_players(players) => {
+                            self.skip_small_lobby(&map, players);
                         }
                         Action::Start { map, .. } => self.start_recording(map, false),
                         Action::Marker { kind, ts } => {
@@ -185,6 +193,21 @@ impl Daemon {
         }
     }
 
+    /// Fewer people in the lobby than a full game needs (`None` = unknown, record).
+    fn too_few_players(&self, players: Option<usize>) -> bool {
+        players.is_some_and(|n| n < self.cfg.min_players)
+    }
+
+    fn skip_small_lobby(&self, map: &str, players: Option<usize>) {
+        let n = players.unwrap_or(0);
+        info!("lobby has {n} of {} players; skipping custom match on {map}", self.cfg.min_players);
+        notify::send(
+            self.cfg.notify,
+            "Skipping custom match",
+            &format!("{n} in the lobby, {} needed", self.cfg.min_players),
+        );
+    }
+
     fn start_recording(&mut self, map: String, late_start: bool) {
         // Two pickers at once would confuse the portal; the match takes over.
         self.drop_primer();
@@ -192,12 +215,13 @@ impl Daemon {
         self.stop_recording(StopReason::NewMap);
         // Log timestamps are UTC from the same system clock, so "now" lines
         // marker offsets up with the start of the video.
-        let session = Session::new(map, Utc::now().naive_utc(), late_start);
+        let game = self.tracker.current_game().unwrap_or(1);
+        let session = Session::new(map, game, Utc::now().naive_utc(), late_start);
         let started = session.started_at;
-        let name = format!("{}_{}", started.format("%Y-%m-%d_%H-%M-%S"), session.map);
+        let name = format!("{}_Game-{}_{}", started.format("%Y-%m-%d_%H-%M-%S"), session.game, session.map);
         let day = started.format("%Y-%m-%d").to_string();
-        let time = started.format("%H-%M-%S").to_string();
-        let path = self.cfg.output_dir.join(day).join(time).join(format!("{name}.mkv"));
+        let path = self.cfg.output_dir.join("videos").join(&day).join(format!("{name}.mkv"));
+        let screenshot = self.cfg.output_dir.join("screenshots").join(&day).join(format!("{name}.png"));
         match Recorder::start(&self.cfg, &self.cfg.capture, &path) {
             Ok(recorder) => {
                 let watch_game = game_running(&self.cfg.game_process);
@@ -209,6 +233,7 @@ impl Daemon {
                 self.active = Some(Active {
                     recorder,
                     session,
+                    screenshot,
                     watch_game,
                     last_game_check: Instant::now(),
                     awaiting_portal: self.cfg.capture == PORTAL,
@@ -223,13 +248,13 @@ impl Daemon {
     }
 
     fn stop_recording(&mut self, reason: StopReason) {
-        let Some(Active { recorder, session, .. }) = self.active.take() else { return };
+        let Some(Active { recorder, session, screenshot, .. }) = self.active.take() else { return };
         let path = recorder.path.clone();
         let duration = recorder.stop();
         info!("stopped recording after {} ({reason:?})", format_duration(duration));
         let cfg = Arc::clone(&self.cfg);
         self.finalizers
-            .push(thread::spawn(move || finalize(&cfg, &session, &path, duration, reason)));
+            .push(thread::spawn(move || finalize(&cfg, &session, &path, &screenshot, duration, reason)));
     }
 
     fn check_watchdogs(&mut self) {
@@ -301,7 +326,9 @@ impl Daemon {
                 self.pause = None;
                 info!("recording resumed");
                 notify::send(self.cfg.notify, "Rematch recording resumed", "Custom matches will be recorded again.");
-                if let Some(map) = self.tracker.current_map().map(str::to_owned) {
+                if let Some(map) = self.tracker.current_map().map(str::to_owned)
+                    && !self.too_few_players(self.tracker.current_players())
+                {
                     self.start_recording(map, true);
                 }
             }
@@ -385,7 +412,7 @@ impl Daemon {
     /// Window capture didn't start: the picker was dismissed or is waiting for
     /// someone who is busy playing. Record the screen instead.
     fn fall_back_to_screen(&mut self) {
-        let Some(Active { mut recorder, mut session, watch_game, .. }) = self.active.take() else { return };
+        let Some(Active { mut recorder, mut session, screenshot, watch_game, .. }) = self.active.take() else { return };
         let path = recorder.path.clone();
         let failed = recorder.exited().is_some();
         recorder.abandon();
@@ -407,7 +434,7 @@ impl Daemon {
             Ok(recorder) => {
                 session.start_ts = Utc::now().naive_utc();
                 self.active =
-                    Some(Active { recorder, session, watch_game, last_game_check: Instant::now(), awaiting_portal: false });
+                    Some(Active { recorder, session, screenshot, watch_game, last_game_check: Instant::now(), awaiting_portal: false });
             }
             Err(e) => {
                 error!("{e:#}");
