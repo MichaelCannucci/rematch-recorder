@@ -63,7 +63,6 @@ pub fn run(cfg: Config) -> Result<()> {
         primer: None,
         game_seen_since: None,
         primed: false,
-        client_session: None,
         last_prime_check: Instant::now(),
     };
     daemon.pause = daemon.current_pause();
@@ -100,8 +99,6 @@ struct Daemon {
     game_seen_since: Option<Instant>,
     /// The picker was already offered during this run of the game.
     primed: bool,
-    /// Folder name shared by every match until the game client closes.
-    client_session: Option<String>,
     last_prime_check: Instant,
 }
 
@@ -198,11 +195,9 @@ impl Daemon {
         let session = Session::new(map, Utc::now().naive_utc(), late_start);
         let started = session.started_at;
         let name = format!("{}_{}", started.format("%Y-%m-%d_%H-%M-%S"), session.map);
-        let client = self
-            .client_session
-            .get_or_insert_with(new_session_id);
-        let day = Local::now().format("%Y-%m-%d").to_string();
-        let path = self.cfg.output_dir.join(&*client).join(day).join(&name).join(format!("{name}.mkv"));
+        let day = started.format("%Y-%m-%d").to_string();
+        let time = started.format("%H-%M-%S").to_string();
+        let path = self.cfg.output_dir.join(day).join(time).join(format!("{name}.mkv"));
         match Recorder::start(&self.cfg, &self.cfg.capture, &path) {
             Ok(recorder) => {
                 let watch_game = game_running(&self.cfg.game_process);
@@ -363,7 +358,6 @@ impl Daemon {
         if !game_running(&self.cfg.game_process) {
             self.game_seen_since = None;
             self.primed = false;
-            self.client_session = None;
             return;
         }
         if self.primed || self.active.is_some() || self.cfg.portal_token.exists() {
@@ -452,15 +446,6 @@ fn cmdline_names(cmdline: &[u8], exe: &str) -> bool {
     cmdline
         .split(|&b| b == 0)
         .any(|arg| arg.rsplit(|&b| b == b'/' || b == b'\\').next() == Some(exe.as_bytes()))
-}
-
-/// Short random folder name: 8 hex digits of a hash over the clock and a per-process random seed.
-fn new_session_id() -> String {
-    use std::hash::{BuildHasher, Hash, Hasher};
-    let mut h = std::collections::hash_map::RandomState::new().build_hasher();
-    Utc::now().timestamp_nanos_opt().hash(&mut h);
-    std::process::id().hash(&mut h);
-    format!("{:08x}", h.finish() as u32)
 }
 
 fn on_path(bin: &str) -> bool {

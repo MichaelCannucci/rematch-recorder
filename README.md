@@ -5,7 +5,7 @@ Automatically records every **custom match** you play in Rematch (scrims and tou
 It's a small daemon that tails the game's Unreal Engine log. When a custom match begins, it starts [gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder/about/), and it stops when you leave the stadium. Each recording gets chapters (kickoff, every goal, restart, full time, stats), a PNG of the end-of-match scoreboard, and a JSON summary next to it. Nothing touches the game process, so EasyAntiCheat isn't involved.
 
 ```
-~/Videos/Rematch/a3f9c01e/2026-10-21/2026-10-21_22-08-48_Geothermic_94x64_Night/    <client session>/<day>/<match>
+~/Videos/Rematch/2026-10-21/22-08-48/    <day>/<start time>: one folder per match
   2026-10-21_22-08-48_Geothermic_94x64_Night.mkv    chapters: Pre-match, Kickoff, Goal 1, Restart, …, Full time, Stats
   2026-10-21_22-08-48_Geothermic_94x64_Night_scoreboard.png   Match Stats screen, full resolution
   2026-10-21_22-08-48_Geothermic_94x64_Night.json   {map, started_at, duration_secs, completed, goals, markers[…], scoreboard}
