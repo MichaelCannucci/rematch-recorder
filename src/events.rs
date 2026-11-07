@@ -22,6 +22,9 @@ pub enum EventKind {
     LobbyMember { party: String, member: String },
     /// Someone left the custom-match lobby `party`.
     LobbyMemberLeft { party: String, member: String },
+    /// The host launched the match from lobby `party`. Players drop out of the
+    /// lobby as they load into the server from here on, not because they left.
+    LobbyLaunched { party: String },
     /// The client left a custom match session.
     CustomSessionLeft,
     /// The client started travelling to another map or server.
@@ -103,6 +106,9 @@ fn classify(body: &str) -> Option<EventKind> {
             }
             if msg.starts_with("OnEosPartyMemberExited") {
                 return lobby("exitedUserId").map(|(party, member)| EventKind::LobbyMemberLeft { party, member });
+            }
+            if msg.starts_with("CustomMatchAllocationNotification: success") {
+                return field(msg, "partyId").map(|party| EventKind::LobbyLaunched { party: party.to_owned() });
             }
         }
         if msg.starts_with("NotifySessionLeft: custom match") {
@@ -213,6 +219,15 @@ mod tests {
         );
         assert_eq!(
             kind("[2026.10.21-02.17.09:498][775]LogSlcpSos: Display: RetrievePartyMembersInfo: gathered data for player { partyId: ab12, kind: Squad, memberID: d4 }"),
+            None
+        );
+        assert_eq!(
+            kind("[2026.11.07-02.05.59:073][328]LogSlcpSos: Display: CustomMatchAllocationNotification: success  { currentState: InParty, partyId: ab12, kind: CustomMatch, leaderID: c3, state: JoiningGame }"),
+            Some(EventKind::LobbyLaunched { party: "ab12".into() })
+        );
+        // A rematch is allocated from a squad, not a lobby.
+        assert_eq!(
+            kind("[2026.11.07-02.14.17:923][736]LogSlcpSos: Display: CustomMatchAllocationNotification: success  { currentState: InParty, partyId: ab12, kind: Squad, leaderID: c3 }"),
             None
         );
         assert_eq!(

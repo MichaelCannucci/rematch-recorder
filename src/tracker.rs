@@ -87,6 +87,9 @@ struct Lobby {
     seen: HashSet<String>,
     /// Who is in it now.
     present: HashSet<String>,
+    /// How many were in it when the match launched. Players leave the lobby
+    /// as they load into the server, so by the time we join it looks short.
+    launched: Option<usize>,
 }
 
 #[derive(Debug)]
@@ -122,6 +125,11 @@ impl Tracker {
                     lobby.present.remove(member);
                 }
             }
+            EventKind::LobbyLaunched { party } => {
+                if let Some(lobby) = self.lobbies.get_mut(party) {
+                    lobby.launched = Some(lobby.present.len());
+                }
+            }
             EventKind::CustomSessionJoined { rematch, party } => {
                 if self.recording.is_none()
                     && let Some(map) = self.pending_map.take()
@@ -134,7 +142,7 @@ impl Tracker {
                         self.last_lobby = seen;
                         // Rematches move to a party the log doesn't list, so
                         // they keep the size the lobby had.
-                        self.players = lobby.map(|l| l.present.len()).filter(|&n| n > 0);
+                        self.players = lobby.map(|l| l.launched.unwrap_or(l.present.len())).filter(|&n| n > 0);
                         same
                     };
                     self.game = if continues { self.game + 1 } else { 1 };
@@ -386,6 +394,29 @@ mod tests {
             }
         }
         assert_eq!(sizes, [Some(10), Some(10)]);
+    }
+
+    #[test]
+    fn players_loading_in_ahead_of_us_still_count() {
+        // From the real log: ten in the lobby, and three of them had left it
+        // for the server by the time our own client joined.
+        let line = |what: &str, field: &str, n: u32| {
+            format!("[2026.11.07-02.05.00:000][1]LogSlcpSos: Display: {what} {{ partyId: a, kind: CustomMatch, {field}: p{n} }}")
+        };
+        let mut lines: Vec<String> = (0..10).map(|n| line("RetrievePartyMembersInfo: gathered data for player", "memberID", n)).collect();
+        lines.push("[2026.11.07-02.05.59:073][2]LogSlcpSos: Display: CustomMatchAllocationNotification: success  { partyId: a, kind: CustomMatch }".into());
+        lines.extend((1..4).map(|n| line("OnEosPartyMemberExited", "exitedUserId", n)));
+        lines.extend([
+            LOAD_GEO.to_string(),
+            "[2026.11.07-02.06.13:311][3]LogSlcpSos: Display: NotifySessionJoined: custom match successfully notified { partyId: a, kind: CustomMatch }".into(),
+        ]);
+        let mut t = Tracker::default();
+        let sizes: Vec<_> = lines
+            .iter()
+            .flat_map(|l| t.handle(&parse_line(l).unwrap()))
+            .filter_map(|a| if let Action::Start { players, .. } = a { Some(players) } else { None })
+            .collect();
+        assert_eq!(sizes, [Some(10)]);
     }
 
     #[test]

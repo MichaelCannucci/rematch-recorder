@@ -67,7 +67,7 @@ audio = ["default_output"]           # add "default_input" for your mic as a 2nd
 audio_codec = "opus"
 extra_args = []                      # passed straight to gpu-screen-recorder
 min_duration_secs = 30               # shorter recordings are deleted
-min_players = 10                     # skip custom games whose lobby starts with fewer people (0 = record all)
+min_players = 10                     # skip custom games whose lobby launches with fewer people (0 = record all)
 max_duration_secs = 3600
 chapters = true                      # needs ffmpeg (lossless remux)
 scoreboard = true                    # PNG of the Match Stats screen, cut from the recording
@@ -86,6 +86,7 @@ I checked these markers against 68 real stadium loads (31 custom, 37 matchmade):
 |---|---|
 | `LogLoad: LoadMap: <server>/Game/Maps/MainMaps/<Area>/<Map>?…` | A stadium loaded (any mode). Only the map name is kept; the query string holds a JWT and an encryption token. |
 | `LogSlcpSos: Display: NotifySessionJoined: custom match …` | **Start recording.** Logged about 0.4 s after the load for every custom match, including rematches and reconnects. A rematch or reconnect says "Assuming reconnec or rematch" in the same line, and a new custom game doesn't, which is how the game number is counted. Never logged for matchmade games. |
+| `CustomMatchAllocationNotification: success { … kind: CustomMatch }` | The host launched the match. The lobby is counted here for `min_players`, since players drop out of the lobby party one by one as they load into the server, and counting at `NotifySessionJoined` misses whoever loaded faster than you. |
 | `LogNet: Browse: …` | **Stop.** The client is leaving the stadium, either for the menu or for the next rematch server. |
 | `NotifySessionLeft: custom match`, `Match found`, `LogExit: Preparing to exit.` | Also stop. |
 | `LogSCGameFlow: Display: GameFlow : …` | Chapter markers (kickoff, `PostGoal`, replay→`Match.Synchro`, `EndMatchWhistle`, `MatchStats.RematchCountdown`). |
